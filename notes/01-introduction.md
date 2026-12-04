@@ -2,6 +2,8 @@
 
 Brian Holt introduces the course materials, the lesson sequence, and the equipment used in the workshop. [Course lesson](https://master.dev/courses/web-development-v3/introduction/)
 
+[Brian Holt’s course website](https://btholt.github.io/complete-intro-to-web-dev-v3?utm_source=bitly) contains the written lessons and examples used in the workshop.
+
 ## Course sequence
 
 The course begins with HTML for page structure, adds CSS for presentation, then uses JavaScript for behavior. Later sections connect these skills through DOM events, API requests, and projects.
