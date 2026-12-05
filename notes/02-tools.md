@@ -16,3 +16,11 @@ Brian Holt introduces the tools used in the workshop and explains the roles of H
 - **JavaScript** runs logic in the browser. Use it when the page needs to react to an event, such as a click that changes what is displayed.
 
 A page can use HTML and CSS for content and navigation. The course adds JavaScript after introducing structure and styles.
+
+## Quiz review
+
+- **HTML** stands for **HyperText Markup Language**. Hypertext connects documents through links. Markup labels content so the browser knows the role of each element.
+- **The car analogy** compares HTML to the car's basic parts and structure. On a page, headings, paragraphs, and links provide that structure.
+- **CSS** stands for **Cascading Style Sheets**. It controls presentation, including color, spacing, and layout.
+- **JavaScript** adds programmable behavior. For example, a click handler can filter the rendered ticket list in the browser. A regular HTML link already has built-in navigation.
+- **Browser support** makes JavaScript the standard scripting language for web pages. Browsers can also run compiled WebAssembly modules alongside JavaScript. [MDN WebAssembly overview](https://developer.mozilla.org/en-US/docs/WebAssembly)
