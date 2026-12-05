@@ -21,6 +21,13 @@ In the paragraph above, close the inner `a` element first, then close the enclos
 
 An HTML element such as `input` or `img` has only a start tag and cannot enclose content. The trailing slash in `<input />` is optional in HTML. The element is void because of its type. [MDN: Void element](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)
 
+## Quiz review
+
+- **HTML** stands for **HyperText Markup Language**. It describes the meaning and structure of content.
+- **Tags mark the boundaries of an element.** In `<p>Ready to learn.</p>`, `<p>` is the opening tag and `</p>` is the closing tag. A void element such as `input` only has an opening tag.
+- **Heading levels run from `h1` through `h6`.** Choose a level based on how the topic fits into the page. A `p` element groups related sentences into a paragraph. CSS can change how either element looks.
+- **Close nested elements from the inside out.** In `<p>Read the <strong>instructions</strong>.</p>`, the emphasis ends with `</strong>` and the paragraph ends with `</p>`.
+
 ## Course references
 
 - [Tags](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/html/tags)
