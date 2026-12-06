@@ -36,4 +36,10 @@ Brian's About page identifies the blog, links back to the homepage, and uses par
 
 The browser builds a tree from nested elements. Each `article` contains the heading and text for one post, and the posts `section` contains the collection. A class such as `blog-post` gives CSS a reusable target. One `.blog-post` rule can later apply the same spacing or border to every post.
 
+## Lesson quiz review
+
+- **Nesting:** Place related elements inside a meaningful parent to express the content hierarchy. For example, the posts section contains articles, and each article contains the content for one post. This structure gives CSS a basis for styling and layout.
+- **Homepage and post structure:** Use `section` for thematic groups such as the introduction and posts, and `article` for each post. Headings express the hierarchy (`h1` for the page title, `h2` for a section, and `h3` for a post in this example), helping screen-reader users navigate. The course example includes `h4` for the author and date, `img` for the image, and `p` for the text.
+- **Classes:** A CSS selector such as `.blog-post` targets every element with that class, so a single rule can style all posts consistently.
+
 [Course example — Brian's Blog](https://btholt.github.io/complete-intro-to-web-dev-v3/project-files/blog/index.html) · [Project requirements](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/html/html-project)
