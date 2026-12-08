@@ -21,10 +21,12 @@ The heading is teal. The important author declaration takes precedence over the 
 
 For ordinary styles in the same cascade layer, link the framework stylesheet first and the site's stylesheet second. Add a class you own, such as `class="btn blog-button"`, then use `.blog-button` for the custom styles. If the framework's matching selector has greater specificity, inspect it and use a focused selector such as `.btn.blog-button` when needed. Later source order resolves a tie in earlier cascade criteria.
 
-## Quick review
+## Lesson quiz review
 
-- One ID carries more specificity than any number of classes.
-- A normal inline declaration takes precedence over normal author stylesheet rules. An important author stylesheet declaration takes precedence over a normal inline declaration.
-- Keep reusable styles in classes and inspect the winning declaration before adding specificity.
+- **Which selector is more specific?** Compare `(IDs, classes, types)` from left to right. An ID is `(1, 0, 0)` and a class is `(0, 1, 0)`. The quiz's hundreds and tens are a memory aid. Ten classes still count as `(0, 10, 0)`.
+- **What does `!important` do?** It changes a declaration's priority before selector specificity is compared. The quiz's “thousands place” is shorthand for that higher priority. An important author stylesheet declaration can win over a normal ID rule or a normal inline declaration.
+- **How are conflicts resolved?** For competing stylesheet declarations, the cascade first considers origin, importance, and layer. If those criteria tie, compare specificity. The later declaration wins when all earlier criteria also tie, including scoping proximity when relevant.
+- **Why use ID selectors sparingly in stylesheets?** Their high specificity makes later overrides harder. Reusable class rules make styles easier to change and debug.
+- **How do you customize Bootstrap?** In the HTML `<head>`, link your CSS after Bootstrap. For normal rules in the same layer, use a matching selector with equal or greater specificity. A class you own, such as `blog-button`, lets you target just the intended component.
 
 [MDN — `!important`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important)
