@@ -4,18 +4,18 @@ Course time 01:55:41–02:01:25
 
 ## [A personal blog with two pages](https://master.dev/courses/web-development-v3/html-project/?t=13)
 
-Use the document structure from lesson 09 for both files. This project combines headings, paragraphs, lists, and links in a small site built with HTML.
+My blog project uses the document structure from lesson 09 for both pages, combining headings, paragraphs, lists, and links.
 
 | File | Project requirements |
 | --- | --- |
-| `index.html` | Give the blog a name and a short introduction, link to `about.html`, and show at least five posts. All five can live on this page. |
-| `about.html` | Include the blog name, a few paragraphs about the author, and a list of recent jobs, education, or accomplishments. Add a link back to `index.html` to complete the navigation. |
+| `index.html` | Blog name, short introduction, a link to `about.html`, and at least five posts. All five can live on this page. |
+| `about.html` | Blog name, a few paragraphs about the author, a list of recent jobs, education, or accomplishments, and a return link to `index.html`. |
 
-With both files in the same folder, the browser resolves `href="about.html"` and `href="index.html"` relative to the page you opened. Each file has its own `<title>` for the tab and an `<h1>` for the visible page heading.
+With both files in the same folder, the browser resolves `href="about.html"` and `href="index.html"` relative to the currently opened page. Each file has its own `<title>` for the tab and an `<h1>` for the visible page heading.
 
 ## [What each post needs](https://master.dev/courses/web-development-v3/html-project/?t=35)
 
-Each post needs a title, an author, a publication date, and body text. The course treats images and multiple paragraphs as extras. For an image in the same folder, set `src` to its filename and give an informative image descriptive `alt` text. [Course reference — HTML Project](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/html/html-project)
+Each post needs a title, an author, a publication date, and body text. The course treats images and multiple paragraphs as extras. An image in the same folder can be referenced by its filename in `src`. An informative image needs descriptive `alt` text. [Course reference — HTML Project](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/html/html-project)
 
 An `<article>` groups one self-contained post. An `<h2>` fits beneath the blog's `<h1>`, and `<time datetime="…">` lets the date have both a human-readable label and a machine-readable value.
 
@@ -29,13 +29,13 @@ An `<article>` groups one self-contained post. An `<h2>` fits beneath the blog's
 
 ## [Placeholder text in VS Code](https://master.dev/courses/web-development-v3/html-project/?t=65)
 
-In an HTML file, use the built-in Emmet abbreviation `lorem40` for 40 words or `lorem10` for 10. Type the abbreviation without a space and accept the Emmet suggestion. To expand directly with Tab, enable `emmet.triggerExpansionOnTab`. [Emmet — Lorem Ipsum generator](https://docs.emmet.io/abbreviations/lorem-ipsum/) · [VS Code — Emmet](https://code.visualstudio.com/docs/languages/emmet)
+In HTML files, Emmet's `lorem40` and `lorem10` generate 40 or 10 words. The abbreviation contains no space. I can accept the Emmet suggestion or enable `emmet.triggerExpansionOnTab` for direct expansion with Tab. [Emmet — Lorem Ipsum generator](https://docs.emmet.io/abbreviations/lorem-ipsum/) · [VS Code — Emmet](https://code.visualstudio.com/docs/languages/emmet)
 
 ## [Page source and Markdown](https://master.dev/courses/web-development-v3/html-project/?t=229)
 
-Use **View Page Source** from the browser's context menu to read the HTML the browser received. **Inspect** shows the current DOM, which can include changes made after the page loaded.
+**View Page Source** in the browser's context menu shows the HTML the browser received. **Inspect** shows the current DOM, which can include changes made after the page loaded.
 
-Markdown is a lightweight markup syntax often used for posts and documentation. A tool such as Jekyll or Hugo can convert a line like `## Open tickets` into an HTML heading. The project gives you practice writing the HTML directly.
+Markdown is a lightweight markup syntax often used for posts and documentation. A tool such as Jekyll or Hugo can convert a line like `## Open tickets` into an HTML heading. This project is practice in writing HTML directly.
 
 ## Lesson quiz review
 
@@ -43,6 +43,6 @@ Markdown is a lightweight markup syntax often used for posts and documentation. 
 | --- | --- |
 | Blog pages | `index.html` shows the posts. `about.html` introduces the blog and its author. |
 | Post requirements | Title, author, publication date, and body text. |
-| Lorem Ipsum | Expand `lorem40` in an HTML file for 40 words of placeholder text. |
-| Read the original HTML | Use **View Page Source**. |
+| Lorem Ipsum | `lorem40` expands to 40 words of placeholder text in an HTML file. |
+| Read the original HTML | **View Page Source**. |
 | Markdown | Lightweight markup that a tool can convert to HTML. |

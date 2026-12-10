@@ -4,7 +4,7 @@ Course time 00:53:46–01:07:14
 
 ## [Tables for tabular data](https://master.dev/courses/web-development-v3/tables-comments-hard-returns/?t=0)
 
-Use a table when each row is a record and the columns describe the same fields across records. In a support ticket list, one row can show the subject and status of one ticket. The browser aligns the cells into columns. Use CSS for page layout and for the table's spacing and borders.
+A table fits data where each row is a record and the columns describe the same fields across records. In a support ticket list, one row can show the subject and status of one ticket. The browser aligns the cells into columns. CSS handles page layout, table spacing, and borders.
 
 | Element | Role |
 | --- | --- |
@@ -13,7 +13,7 @@ Use a table when each row is a record and the columns describe the same fields a
 | `thead` | Groups the header rows. |
 | `tbody` | Groups the data rows. |
 | `tr` | A table row containing cells. |
-| `th` | A header cell. Add `scope="col"` to identify a column header explicitly. |
+| `th` | A header cell. `scope="col"` explicitly identifies a column header. |
 | `td` | A data cell. |
 
 ```html
@@ -40,7 +40,7 @@ Semantic HTML uses elements that describe the role of the content. An `h1` ident
 
 ## [HTML comments](https://master.dev/courses/web-development-v3/tables-comments-hard-returns/?t=317)
 
-Put a comment between `<!--` and `-->`. The browser does not render it as page content, and it remains readable in the HTML source. Use it to record context the markup cannot convey on its own.
+An HTML comment goes between `<!--` and `-->`. The browser does not render it as page content, and it remains readable in the HTML source. I can use comments to document context the markup cannot convey on its own.
 
 ```html
 <!-- Status names match the filters on the ticket list. -->
@@ -48,7 +48,7 @@ Put a comment between `<!--` and `-->`. The browser does not render it as page c
 
 ## [Source newlines, line breaks and paragraphs](https://master.dev/courses/web-development-v3/tables-comments-hard-returns/?t=543)
 
-With default whitespace handling, pressing Enter in the source inside a paragraph typically produces a space in the rendered text. Mark up separate paragraphs with separate `<p>` elements. For a meaningful line break inside one block, as in a mailing address or a poem, use the void element `<br>`. Use CSS margins to set the spacing between paragraphs.
+With default whitespace handling, pressing Enter in the source inside a paragraph typically produces a space in the rendered text. Separate paragraphs have their own `<p>` elements. The void element `<br>` creates a meaningful line break within one block, such as a mailing address or a poem. CSS margins control spacing between paragraphs.
 
 ```html
 <p>Your ticket is open.</p>
@@ -61,9 +61,9 @@ With default whitespace handling, pressing Enter in the source inside a paragrap
 | Question | Answer |
 | --- | --- |
 | What does `tr` stand for? | Table row. |
-| What does `thead` do? | It groups the rows containing column headings. Use `th` for each heading cell. |
+| What does `thead` do? | It groups the rows containing column headings. Each heading cell is a `th`. |
 | How do you write an HTML comment? | `<!-- comment text -->`. |
-| How do you mark up two separate paragraphs? | Use a separate `<p>` for each paragraph. |
+| How do you mark up two separate paragraphs? | A separate `<p>` for each paragraph. |
 | Why does semantic HTML help accessibility? | Native elements expose meaning and structure to assistive technology. |
 
 [Course reference — Types of Tags](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/html/types-of-tags) · [MDN — HTML line break element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br)

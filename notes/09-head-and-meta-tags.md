@@ -2,25 +2,25 @@
 
 Course time 01:40:27–01:55:40
 
-## [Start with an HTML document](https://master.dev/courses/web-development-v3/head-meta-tags/?t=113)
+## [Basic HTML document structure](https://master.dev/courses/web-development-v3/head-meta-tags/?t=113)
 
 `index.html` is the conventional name for a static site's home page. A server configured to use it as the directory index can serve it when a visitor opens `/` or a directory URL such as `/support/`.
 
-Start the file with `<!DOCTYPE html>`. This modern HTML declaration tells the browser to render in standards mode. Without it, the browser may use quirks mode, which applies legacy layout behavior. The root `<html>` element wraps `<head>` and `<body>`. Its `lang` attribute declares the document language, which helps screen readers choose the pronunciation. [MDN — Doctype](https://developer.mozilla.org/en-US/docs/Glossary/Doctype)
+An HTML file starts with `<!DOCTYPE html>`. This modern HTML declaration tells the browser to render in standards mode. Without it, the browser may use quirks mode, which applies legacy layout behavior. The root `<html>` element wraps `<head>` and `<body>`. Its `lang` attribute declares the document language, which helps screen readers choose the pronunciation. [MDN — Doctype](https://developer.mozilla.org/en-US/docs/Glossary/Doctype)
 
 ## [What belongs in the head](https://master.dev/courses/web-development-v3/head-meta-tags/?t=283)
 
 | Markup | What the browser does with it |
 | --- | --- |
 | `<head>` | Reads document metadata, such as the title and encoding. |
-| `<meta charset="UTF-8">` | Decodes the file as UTF-8. Save the file in UTF-8 and put the declaration early in the head so characters such as `ş`, `ı`, and emoji are read correctly. |
+| `<meta charset="UTF-8">` | Decodes the file as UTF-8. The file must be saved in UTF-8, with the declaration early in the head, so characters such as `ş`, `ı`, and emoji are read correctly. |
 | `<meta name="viewport" content="width=device-width, initial-scale=1">` | Sets the mobile layout viewport to the device width and sets the initial zoom to 1×. Responsive CSS can then adapt the layout to that width. |
 | `<title>` | Sets the document title shown in the browser tab. Search engines can also use it when choosing a title for a result. |
 | `<body>` | Holds the page content, including the visible `<h1>` and links. |
 
 ## [Support home page and a second file](https://master.dev/courses/web-development-v3/head-meta-tags/?t=768)
 
-Save this example as `index.html`. The tab shows “Support Tickets” and the page heading says “Open tickets.”
+Example for `index.html`. The tab shows “Support Tickets” and the page heading says “Open tickets.”
 
 ```html
 <!DOCTYPE html>
@@ -37,7 +37,7 @@ Save this example as `index.html`. The tab shows “Support Tickets” and the p
 </html>
 ```
 
-With `about.html` in the same folder, the browser resolves the link to that file. Give the second page its own `<title>` and use `href="index.html"` for its link back. The lesson also shows how to generate the starter markup in VS Code with the Emmet abbreviation `html:5`.
+With `about.html` in the same folder, the browser resolves the link to that file. The second page has its own `<title>` and a return link with `href="index.html"`. The lesson also shows how to generate the starter markup in VS Code with the Emmet abbreviation `html:5`.
 
 ## Lesson quiz review
 

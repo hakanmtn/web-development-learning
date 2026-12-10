@@ -2,11 +2,11 @@
 
 Course time 02:04:04–02:20:11
 
-## [Read a CSS rule](https://master.dev/courses/web-development-v3/css-overview-rules/?t=12)
+## [Anatomy of a CSS rule](https://master.dev/courses/web-development-v3/css-overview-rules/?t=12)
 
 CSS tells the browser how to present HTML. The basic unit in this lesson is a **style rule**: a selector followed by a declaration block in braces. In `h1 { color: red; }`, `h1` is the type selector and matches every `<h1>` on the page. `color` is the property, and `red` is its value. Together they form a declaration. A colon separates the property from its value. Semicolons separate declarations. The last semicolon before the closing brace is optional, and keeping it makes it easier to add another declaration.
 
-## [Write the same color in different ways](https://master.dev/courses/web-development-v3/css-overview-rules/?t=387)
+## [Equivalent color formats](https://master.dev/courses/web-development-v3/css-overview-rules/?t=387)
 
 | Format | Red |
 | --- | --- |
@@ -15,9 +15,9 @@ CSS tells the browser how to present HTML. The basic unit in this lesson is a **
 | RGB (red, green, blue) | `rgb(255, 0, 0)` |
 | HSL (hue, saturation, lightness) | `hsl(0, 100%, 50%)` |
 
-`peru` is another named color. Try changing the value in the browser's DevTools and observe the result.
+`peru` is another named color. DevTools is a useful place to experiment with these values and see the result.
 
-## [Combine declarations in one rule](https://master.dev/courses/web-development-v3/css-overview-rules/?t=476)
+## [Multiple declarations in one rule](https://master.dev/courses/web-development-v3/css-overview-rules/?t=476)
 
 ```css
 .blog-post {
@@ -28,17 +28,17 @@ CSS tells the browser how to present HTML. The basic unit in this lesson is a **
 }
 ```
 
-This reuses the class from the HTML blog. `font-size` sets the size and takes units such as `px`, `em`, or `rem` when expressed as a length. `font-weight` sets the weight. The `border` shorthand sets width, line style, and color in one declaration. `border-radius` rounds the corners.
+This is an example using the class from my HTML blog. `font-size` sets the size and takes units such as `px`, `em`, or `rem` when expressed as a length. `font-weight` sets the weight. The `border` shorthand sets width, line style, and color in one declaration. `border-radius` rounds the corners.
 
 [Font and text properties](https://master.dev/courses/web-development-v3/css-overview-rules/?t=845) control different aspects of typography. `font-family`, `font-size`, and `font-weight` control the chosen typeface, size, and weight. `text-decoration: underline` draws a line, and `text-transform: uppercase` changes the displayed casing. Language metadata such as `lang="tr"` helps the browser apply language-specific casing.
 
-## [Recognize inherited styles](https://master.dev/courses/web-development-v3/css-overview-rules/?t=909)
+## [Inherited styles](https://master.dev/courses/web-development-v3/css-overview-rules/?t=909)
 
 A post heading inside `<article class="blog-post">` can inherit the article's `color` when the heading has no color declaration of its own. The rule matches the article, and inheritance passes the color to the heading. The `border` property stays on the article.
 
 ## Lesson quiz review
 
-- **Basic unit and parts:** The basic unit is a rule. In `h1 { color: red; }`, name the selector (`h1`), property (`color`), and value (`red`).
+- **Basic unit and parts:** The basic unit is a rule. In `h1 { color: red; }`, the selector is `h1`, the property is `color`, and the value is `red`.
 - **Punctuation:** The semicolon separates one declaration from the next.
 - **Color formats:** A name, hex value, RGB, or HSL can represent the same red.
 - **Font and text:** `font-weight` controls letter weight. `text-decoration` can underline the text and `text-transform` can alter its displayed casing.

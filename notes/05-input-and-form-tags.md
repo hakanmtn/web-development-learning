@@ -2,7 +2,7 @@
 
 Course time 00:48:40–00:53:45
 
-Choose a form control based on what the user needs to enter or select. The browser uses that choice to provide the appropriate built-in interface and behavior.
+The form control depends on what the user needs to enter or select. The browser uses that choice to provide the appropriate built-in interface and behavior.
 
 ## [Input types](https://master.dev/courses/web-development-v3/input-form-tags/?t=0)
 
@@ -13,12 +13,12 @@ Choose a form control based on what the user needs to enter or select. The brows
 | `<input type="color">` | A color picker for settings such as a label color. |
 | `<input type="file">` | A file picker for choosing an attachment. The upload happens separately when the form or application sends the file. |
 | `<input type="datetime-local">` | A field for a date and time together, such as when a problem occurred. The value carries no time zone. |
-| `<input type="radio">` | One selection at most in a group. Give the radio buttons in the same form the same `name` and distinct `value` attributes. |
+| `<input type="radio">` | One selection at most in a group. Radio buttons in the same form share a `name` and have distinct `value` attributes. |
 | `<input type="checkbox">` | An independent on/off choice. Several boxes can be checked together, such as when reporting issues with both login and notifications. |
 
 ## [Long text](https://master.dev/courses/web-development-v3/input-form-tags/?t=181)
 
-Use `<textarea></textarea>` for a ticket description that can span multiple lines. In a textarea, Enter inserts a line break. The `rows` attribute sets the initial visible height in lines. Browsers often provide a resize handle.
+A ticket description with multiple lines can use `<textarea></textarea>`. In a textarea, Enter inserts a line break. The `rows` attribute sets the initial visible height in lines. Browsers often provide a resize handle.
 
 ## [Single-choice menus](https://master.dev/courses/web-development-v3/input-form-tags/?t=222)
 
@@ -26,7 +26,7 @@ Radio buttons keep a short set of choices visible. A `<select>` is more compact 
 
 ## [Grouping and submitting fields](https://master.dev/courses/web-development-v3/input-form-tags/?t=266)
 
-A `<form>` groups related controls so the browser can collect and submit their values. A `<label>` gives a field a visible and accessible name. Match the label's `for` to the field's `id`. A `placeholder` offers a hint while the field is empty and disappears when the user types. The label remains visible.
+A `<form>` groups related controls so the browser can collect and submit their values. A `<label>` gives a field a visible and accessible name. The label's `for` matches the field's `id`. A `placeholder` offers a hint while the field is empty and disappears when the user types. The label remains visible.
 
 ```html
 <form action="create.php" method="post">

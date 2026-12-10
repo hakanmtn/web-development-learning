@@ -11,11 +11,11 @@ HTML markup describes the structure and meaning of page content. The browser rea
 
 - In the first line, `<h1>` and `</h1>` are the opening and closing tags. Together with the text they mark up, they make up the heading element.
 - The `a` element is nested inside the paragraph. `href="index.php"` is an attribute on its opening tag. It gives the link its destination.
-- Use `h1` for the main heading, `h2` for sections, and `p` for paragraphs. Heading levels communicate the hierarchy of the content. CSS can change their appearance.
+- `h1` marks the main heading, `h2` marks sections, and `p` marks paragraphs. Heading levels communicate the hierarchy of the content. CSS can change their appearance.
 
-## Nest elements in the right order
+## Nesting order
 
-In the paragraph above, close the inner `a` element first, then close the enclosing `p` element. Indentation can make that relationship easier to see.
+In the paragraph above, the inner `a` element closes first, followed by the enclosing `p` element. Indentation can make that relationship easier to see.
 
 ## Void elements
 
@@ -25,8 +25,8 @@ An HTML element such as `input` or `img` has only a start tag and cannot enclose
 
 - **HTML** stands for **HyperText Markup Language**. It describes the meaning and structure of content.
 - **Tags mark the boundaries of an element.** In `<p>Ready to learn.</p>`, `<p>` is the opening tag and `</p>` is the closing tag. A void element such as `input` only has an opening tag.
-- **Heading levels run from `h1` through `h6`.** Choose a level based on how the topic fits into the page. A `p` element groups related sentences into a paragraph. CSS can change how either element looks.
-- **Close nested elements from the inside out.** In `<p>Read the <strong>instructions</strong>.</p>`, the emphasis ends with `</strong>` and the paragraph ends with `</p>`.
+- **Heading levels run from `h1` through `h6`.** The level depends on how the topic fits into the page. A `p` element groups related sentences into a paragraph. CSS can change how either element looks.
+- **Nested elements close from the inside out.** In `<p>Read the <strong>instructions</strong>.</p>`, the emphasis ends with `</strong>` and the paragraph ends with `</p>`.
 
 ## Course references
 

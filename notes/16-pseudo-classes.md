@@ -8,9 +8,9 @@ A regular class selector such as `.blog-link` matches an element because its HTM
 
 For example, `.blog-link:hover` matches a link with the class `blog-link` while it is being hovered. As the pointer enters and leaves, the browser reevaluates the match automatically. This allows simple visual feedback without JavaScript or changes to HTML class attributes.
 
-## [Make an element react to the pointer](https://master.dev/courses/web-development-v3/pseudo-classes/?t=20)
+## [Hover, focus and active states](https://master.dev/courses/web-development-v3/pseudo-classes/?t=20)
 
-Brian demonstrates a square that changes its color and dimensions on hover. Try the same idea with a link from the blog:
+Brian's demo uses a square that changes its color and dimensions on hover. A possible use in my blog is the About Me link.
 
 **HTML**
 
@@ -44,19 +44,19 @@ Brian demonstrates a square that changes its color and dimensions on hover. Try 
 ```
 
 - At rest, the link has a teal background and white text.
-- Move the mouse over it. The background darkens and the text is underlined.
-- Press Tab to reach it. The focus ring shows where keyboard input will go.
-- Press and hold it with the mouse. The active color appears during activation. Releasing the link normally navigates to the About page.
+- Mouse over the link: the background darkens and the text is underlined.
+- Tab focus: the focus ring shows where keyboard input will go.
+- Mouse held down: the active color appears during activation. Releasing the link normally navigates to the About page.
 
 The original CSS rule supplies the shared properties. The hover rule adds an extra condition and has specificity `(0, 2, 0)`, because a class selector and `:hover` each contribute to the class column. The winning `background-color` can change with the state.
 
-## [Think about the audience](https://master.dev/courses/web-development-v3/pseudo-classes/?t=72)
+## [Hover on mobile devices](https://master.dev/courses/web-development-v3/pseudo-classes/?t=72)
 
-A desktop user can hover before clicking. Touchscreen browsers may never match `:hover`, may emulate it on a tap, or may retain it after a tap. A decorative color change is fine even when some visitors never see it. Essential navigation and controls must also work with touch and keyboard input. Keep the About link visible and usable at rest. Use `:focus-visible` to keep keyboard focus apparent.
+A desktop user can hover before clicking. Touchscreen browsers may never match `:hover`, may emulate it on a tap, or may retain it after a tap. A decorative color change is fine even when some visitors never see it. Essential navigation and controls must also work with touch and keyboard input. My About link needs to be visible and usable at rest. `:focus-visible` provides visible keyboard focus.
 
 Changing width and height during hover, as in the course demonstration, can push surrounding content around. Background and text colors can change while the link keeps the same dimensions.
 
-## [Select elements by their position](https://master.dev/courses/web-development-v3/pseudo-classes/?t=166)
+## [Selectors based on sibling position](https://master.dev/courses/web-development-v3/pseudo-classes/?t=166)
 
 Pseudo-classes also let the browser match an element based on the HTML structure.
 
@@ -95,7 +95,7 @@ Pseudo-classes also let the browser match an element based on the HTML structure
 | A weekend in Munich | Default color, bottom border |
 | Learning CSS | Default color, no bottom border |
 
-Add another `li` at the beginning. The new first item receives the highlight automatically. Add a fourth item at the end. The border returns to the previous last item and is removed from the new last item. The selector follows the current structure, so it continues to work when the content changes.
+If I insert another `li` at the beginning, the highlight moves automatically to the new first item. If I add a fourth item at the end, the previous last item gets its border back and the new last item loses its border. The selector follows the current structure, so it continues to work when the content changes.
 
 `:first-child` means first element among siblings. For instance, in a `div` with an `h2` followed by two `p` elements, `p:first-child` matches neither paragraph because the heading is first. `p:first-of-type` matches the first paragraph there. `:last-child` follows the same sibling-position principle from the end.
 
@@ -117,9 +117,9 @@ Add another `li` at the beginning. The new first item receives the highlight aut
 1. **What is a pseudo-class?** A selector condition written with a single colon, such as `:hover`.
 2. **Why is hover unsuitable as the only way to operate a website?** Touchscreen users may not have reliable hover interactions. Keyboard users also need a way to reach the controls.
 3. **What does `:first-child` select?** An element in first position among its element siblings, provided the rest of the selector matches.
-4. **How can `:last-child` improve a layout?** Remove the last bottom border so dividers appear between items, or adjust the final item's spacing.
+4. **How can `:last-child` improve a layout?** A `border-bottom: none` rule on the last item leaves dividers between items. The selector can also adjust the final item's spacing.
 5. **Give three examples of pseudo-classes.** `:hover`, `:active`, and `:focus`.
 
-Try swapping the first and last items, then insert another list item. Before checking the browser, predict which item will receive the highlight and which one will lose its border.
+Practice idea: swap the first and last items, then add another `li`. Predict the highlight and border changes before checking the browser.
 
 [Course notes — Pseudoclasses and Pseudoelements](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/css/pseudoclasses-and-pseudoelements) · [MDN — Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
