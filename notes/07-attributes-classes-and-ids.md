@@ -34,6 +34,30 @@ An image inside an anchor becomes a link. The browser uses the image's `src` to 
 </a>
 ```
 
+## Classes can be composed
+
+Class names let me describe two independent aspects of the same element. A ticket can have a general ticket class and an urgent class. CSS can define the common appearance once, then add a rule for the urgent state. The browser recognizes each space-separated class token as a separate name. The same class can occur on other element types as well.
+
+```html
+<p class="ticket urgent" id="ticket-42">Password reset</p>
+<p class="ticket">Update email address</p>
+<a href="#ticket-42">Jump to urgent ticket</a>
+```
+
+```css
+.ticket { color: #334155; }
+.urgent { font-weight: bold; }
+#ticket-42 { scroll-margin-top: 16px; }
+```
+
+Both paragraphs get the ticket color, and only the first is bold. The fragment link targets the uniquely identified first paragraph. The scroll margin can leave space at the scroll position.
+
+## ID, class and attributes in my blog
+
+The id is a unique document identifier and can serve as a fragment destination or a JavaScript lookup. The class can be reused on every article in my blog. An attribute only has its defined behavior on an element that supports that attribute. For a photo, src identifies the resource and alt describes its content or, if it is a link, its purpose. A link wrapped around the photo can have a different URL from the image's own source.
+
+**Practice.** If I remove urgent from the first paragraph, the common color still applies and the urgent font-weight rule no longer matches.
+
 ## Lesson quiz review
 
 | Question | Answer |

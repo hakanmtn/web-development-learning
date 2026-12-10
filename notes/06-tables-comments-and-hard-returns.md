@@ -56,6 +56,31 @@ With default whitespace handling, pressing Enter in the source inside a paragrap
 <p>Support desk<br>42 Example Street</p>
 ```
 
+## Table rows and meaningful headers
+
+The table structure describes the relationship between records. The header cells define the columns and every body row contains the values for one record. For my IT support examples, a ticket's subject and status belong in the same row. The scope attribute makes the header relationship explicit. CSS can later add spacing, borders, or alternating backgrounds. A screen reader can use the table semantics to announce the relevant column along with the cell value.
+
+```html
+<table>
+  <caption>Ticket summary</caption>
+  <thead>
+    <tr><th scope="col">Ticket</th><th scope="col">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Login</td><td>Open</td></tr>
+    <tr><td>Email</td><td>Resolved</td></tr>
+  </tbody>
+</table>
+```
+
+For example, Open belongs to the Status column and the Login record. The cells have semantic meaning even before any styling is added.
+
+## Whitespace, line breaks and comments
+
+HTML source can be formatted with spaces and indentation to make it easier to read. By default adjacent whitespace in a paragraph is collapsed into a space during rendering, so a source newline alone does not start a visible new line. Two p elements represent two separate paragraphs, and a br expresses a line break within the same block of content. HTML comments are visible in the source, which makes them suitable for implementation context. Sensitive information should stay out of those comments. The lesson also shows the old marquee tag as a historical example of presentation that is better handled with CSS.
+
+**Practice.** Inspect the table and find the header and body rows in the DOM. A separate row added to tbody becomes another record.
+
 ## Lesson quiz review
 
 | Question | Answer |

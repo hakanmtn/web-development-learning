@@ -54,6 +54,32 @@ Example base URL: `https://example.com/support/tickets/details.html`.
 
 A single leading slash keeps the scheme and host of the base URL and starts the path at the root. Whether a working link needs `.html` depends on the URL the server serves. [MDN — Resolving relative references to a URL](https://developer.mozilla.org/en-US/docs/Web/API/URL_API/Resolving_relative_references)
 
+## A repeated structure for related content
+
+When a feed contains several posts, I can give every post the same internal structure even though the data differs. The section describes the collection and each article groups its own title, author and body. This establishes the parent-child relationships for later CSS. A reusable class gives me one place to change the appearance of all the posts. A descriptive class name such as post-title remains helpful if the design changes.
+
+```html
+<section class="blog-posts">
+  <h2>Blog posts</h2>
+  <article class="blog-post">
+    <h3 class="post-title">Walking in Munich</h3>
+    <p>A short update.</p>
+  </article>
+  <article class="blog-post">
+    <h3 class="post-title">Learning CSS</h3>
+    <p>A second update.</p>
+  </article>
+</section>
+```
+
+Each article can be understood on its own. The section heading tells me why these articles are grouped together. This is the same basic structure I use in my blog project.
+
+## Understanding the path of a link
+
+A relative link is interpreted using the document's URL. If my page is /blog/index.html, about.html resolves inside /blog/, while ../index.html points one URL directory above. A leading slash starts at the domain root, so /about.html would resolve outside the blog folder. This matters if a GitHub Pages project is hosted under a repository path. Relative paths between nearby files are portable when I move the whole project together.
+
+**Practice.** Resolve the paths from /blog/about.html and compare them with those from /blog/index.html. The same-directory link is valid in both directions when the corresponding file exists.
+
 ## Lesson quiz review
 
 | Topic | What to remember |

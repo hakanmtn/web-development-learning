@@ -39,6 +39,33 @@ Example for `index.html`. The tab shows “Support Tickets” and the page headi
 
 With `about.html` in the same folder, the browser resolves the link to that file. The second page has its own `<title>` and a return link with `href="index.html"`. The lesson also shows how to generate the starter markup in VS Code with the Emmet abbreviation `html:5`.
 
+## The document head configures browser behavior
+
+I can think of head as the document's metadata and configuration. The title appears in the browser tab, charset tells the browser how to decode bytes into characters, and the viewport declaration gives the page a sensible layout width on mobile devices. UTF-8 is particularly useful if I add Turkish text to my blog, with characters such as ğ, ü and ı. The language attribute describes the content language for accessibility and language-sensitive browser behavior.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakan’s Blog | About</title>
+</head>
+<body>
+  <h1>About Me</h1>
+  <a href="index.html">Home</a>
+</body>
+</html>
+```
+
+The tab title and the visible h1 are distinct. The browser interprets the head declarations and renders the body content. The viewport is a starting point for responsive CSS; the CSS still needs to adapt the layout.
+
+## Working with two local files
+
+I can generate the initial structure in VS Code with Emmet's html:5 abbreviation in HTML mode. My index.html and about.html files can live together in the blog directory. When opening the homepage through a local HTTP server, the browser uses the directory index convention if the server supports it, then follows the relative links to the About page and back. Testing both directions helps me catch a mistaken file name or path.
+
+**Practice.** Change the title and h1 independently, then reload. I can verify which text belongs to the tab and which is rendered in the page.
+
 ## Lesson quiz review
 
 | Topic | What to remember |

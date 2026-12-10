@@ -17,6 +17,25 @@ Brian Holt introduces the tools used in the workshop and explains the roles of H
 
 A page can use HTML and CSS for content and navigation. The course adds JavaScript after introducing structure and styles.
 
+## A small experiment in the browser
+
+VS Code is where my source files live. The browser interprets them and builds a representation of the page. DevTools lets me examine that representation. As a quick test I can write a local HTML file with a heading and a style rule, open it in the browser, then temporarily change the color in the Styles panel. The browser preview changes immediately; a change made only through DevTools normally disappears after reload.
+
+```html
+<h1>Support Tickets</h1>
+<style>
+  h1 { color: teal; }
+</style>
+```
+
+A permanent style change belongs in the source file. CodePen is another useful place for short isolated examples, while my repo holds practice code that I want to keep.
+
+## The role of JavaScript
+
+A link with a destination already navigates to another page. When I need the ticket list to filter itself after a click or an input change, I need behavior that responds to those events. CSS can also respond to certain visual states, as I will see in lesson 16. The useful distinction for my projects is the element's meaning, the styling I assign to it, and the logic that reacts to an action. Separating these responsibilities helps me reuse styles on different pages.
+
+**Practice.** Change the heading color once in DevTools and once in the saved file. After a reload, the saved value takes effect.
+
 ## Quiz review
 
 - **HTML** stands for **HyperText Markup Language**. Hypertext connects documents through links. Markup labels content so the browser knows the role of each element.

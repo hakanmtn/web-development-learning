@@ -43,6 +43,26 @@ Here the browser treats “Password reset” as a link and the status as adjacen
 
 An `img` is a void element, so it has no closing tag. A slash before the final `>` is optional in HTML.
 
+## Navigation and actions in one example
+
+I can use the following pattern for a support dashboard. The anchor has a destination, so the browser knows where to navigate. The button represents an action in the current page. It supplies native keyboard interaction and can later be connected to JavaScript. The outer div groups the related elements and the span identifies the small status text within a line.
+
+```html
+<div class="ticket-card">
+  <a href="details.html">Password reset</a>
+  <span class="status">(Open)</span>
+  <button type="button">Close ticket</button>
+</div>
+```
+
+The visual result is a link, status label, and button. In my blog, a link to About Me follows the same navigation model. A button would fit a future interactive feature, such as showing or hiding a filter.
+
+## Choosing list and image markup
+
+An ordered list would fit the steps of a password-reset procedure because the sequence matters. An unordered list works for categories of tickets or a collection of links. The list markup communicates the relationship between the items even when CSS later changes the appearance of the markers. For an image, the content role guides the choice: meaningful photos belong in img elements with useful alt text, and purely visual decorations can be represented with a CSS background. The alt text describes the relevant content rather than the file name.
+
+**Practice.** Select the status text for styling without changing the link or the button. The status span provides the target.
+
 ## Lesson quiz review
 
 | Topic | What to remember |

@@ -21,6 +21,30 @@ The heading is teal. The important author declaration takes precedence over the 
 
 For ordinary styles in the same cascade layer, the framework stylesheet comes first and my stylesheet second. A custom class such as `class="btn blog-button"` gives me a target for the custom rules. If the framework selector has greater specificity, inspecting it helps me choose a focused selector such as `.btn.blog-button`. Later source order resolves a tie in earlier cascade criteria.
 
+## Testing priority in stages
+
+The specificity tuple counts ID, class and type components independently. Even a long list of classes cannot carry over into the ID column. Inline declarations are a separate precedence case, and !important changes the priority of a declaration before specificity is compared. I can experiment with a blog heading to see how these rules interact in ordinary author CSS.
+
+```html
+<h1 id="site-brand" class="branding" style="color: purple">
+  Hakan’s Blog
+</h1>
+```
+
+```css
+#site-brand { color: navy; }
+.branding { color: teal !important; }
+#site-brand { color: crimson !important; }
+```
+
+With these unlayered author rules, crimson wins because both important declarations compete and the ID selector is more specific. If the last rule is removed, teal wins over the normal inline style. If the importance flag is removed from the class declaration too, the inline purple wins. Without the inline style, the remaining normal ID rule supplies navy.
+
+## Working with framework styles
+
+If I later use Bootstrap, a custom CSS file linked after the framework and a descriptive class on my component give me a convenient starting point. For normal declarations in the same layer, a selector with equal specificity wins if it appears later. I can inspect the framework selector and adjust my own selector only as far as necessary. Important user declarations can override author-important declarations, and CSS transitions also have their own precedence, so !important is best treated as a deliberate choice. The main thing I want to retain from this lesson is a manageable stylesheet that is easy to debug.
+
+**Practice.** Toggle declarations individually in DevTools and observe the winning color in Computed. This makes the cascade easier to follow before I write more selectors.
+
 ## Lesson quiz review
 
 - **Which selector is more specific?** Specificity is compared from left to right as `(IDs, classes, types)`. An ID is `(1, 0, 0)` and a class is `(0, 1, 0)`. The quiz's hundreds and tens are a memory aid. Ten classes still count as `(0, 10, 0)`.

@@ -37,6 +37,28 @@ Specificity is compared from left to right as a tuple of ID, class, and type cou
 
 The full cascade also considers origin, importance, and layer before comparing specificity, and scoping proximity before source order.
 
+## Predicting the cascade on a blog title
+
+I find it easier to reason about the cascade with one property at a time. In this example the featured title matches both a type-plus-class selector and a two-class selector. The CSS rules share the same author origin, normal importance and layer. The selector with two classes has higher specificity, so its color applies even though it appears earlier. The font size comes from the other matching rule.
+
+```html
+<h3 class="title featured">Learning CSS</h3>
+<h3 class="title">Walking in Munich</h3>
+```
+
+```css
+.title.featured { color: #0f766e; }
+h3.title { color: #334155; font-size: 20px; }
+```
+
+For the first heading, specificity (0,2,0) beats (0,1,1) for color. For the second heading, only h3.title matches, so it uses #334155. Both have a 20px font size. If I write .title .featured with a space, it looks for a descendant and these headings no longer satisfy that selector.
+
+## Debugging conflicting styles
+
+DevTools is a useful way to find the declaration that wins for a particular property. In the Styles panel, declarations overridden by the cascade are normally crossed out; the Computed panel shows the resolved property value. Before making a rule more specific, I can check whether it matches the element, whether it competes with a declaration in a different origin or layer, and which declaration appears later if the other criteria tie. Keeping everyday selectors simple makes future changes easier.
+
+**Practice.** Swap the two CSS rules in the example. With equal origin, importance and layer, the featured title still has the teal color because its selector has higher specificity.
+
 ## Lesson quiz review
 
 - The cascade resolves conflicts per property. Different matching rules can supply the color and border.
