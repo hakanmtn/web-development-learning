@@ -1,18 +1,26 @@
 # 18 CSS Box Model
 
-Course time 03:09:19–03:24:59
+Course time 03:09:19–03:24:59 · [Watch lesson](https://master.dev/courses/web-development-v3/css-box-model/)
 
-## [Positioning a box and aligning its contents](https://master.dev/courses/web-development-v3/css-box-model/?t=24)
+## What display changes
 
-The two divs in Brian’s demo start on separate lines. He uses float: left to move the boxes themselves to the left, where they can sit side by side if there is room. Each box also has display: flex, justify-content: center and align-items: center to center the text inside it. With the default flex direction, justify-content works horizontally and align-items vertically. If I want Flexbox to arrange the boxes themselves, I put display: flex on their shared parent.
+I can use `display` to decide how an element sits alongside nearby content. A `div` starts as a block, so it normally begins on its own line. A `span` starts as inline and flows with the words around it.
 
-## [Choosing block, inline or inline-block](https://master.dev/courses/web-development-v3/css-box-model/?t=199)
+| Value | What I see in the browser |
+| --- | --- |
+| `block` | Starts a new line. A narrower width still leaves the next block on a new line in normal flow. |
+| `inline` | Flows with text. A regular inline span gets its width from its contents. |
+| `inline-block` | Can stay in the same line and takes a width and height I set. |
 
-A block div starts on its own line in normal flow. Giving it a narrow width still leaves the next block on a new line. A regular inline span flows with the text, and setting width or height on it has no effect. If I want a blog tag to sit in the sentence and have its own width, I can use inline-block.
+I can use `inline-block` for a topic label on my blog. The label stays in the sentence if there is room, and `text-align: center` centers the word inside its box.
+
+**HTML**
 
 ```html
-Topic: <span class="topic">CSS</span>
+<p>Filed under <span class="topic">CSS</span> in my blog.</p>
 ```
+
+**CSS**
 
 ```css
 .topic {
@@ -24,30 +32,50 @@ Topic: <span class="topic">CSS</span>
 }
 ```
 
-The tag can sit on the same line as the sentence. If I switch it back to inline, the text determines its width. Horizontal padding still applies. Vertical padding can show visually without increasing the height of the text line.
+Changing the label to `block` puts it on its own line. Changing it to `inline` lets the surrounding words flow around the label as text. In that case the declared width stops applying, but the left and right padding still show.
 
-## [The four layers of a box](https://master.dev/courses/web-development-v3/css-box-model/?t=402)
+## The four layers of a box
 
-On my blog, the title and paragraph occupy the content area. Padding gives that content room inside the border. The border is the line around the box. Margin leaves space outside that line. The box’s background fills the padding area, and the surface behind it shows through the margin.
+I can see the layers by adding a background and a border to a post. The title and paragraph occupy the content area. The padding gives them room inside the border. The margin sets the space outside it.
+
+**HTML**
+
+```html
+<article class="post">
+  <h2>Learning CSS layout</h2>
+  <p>I can see each layer in the browser inspector.</p>
+</article>
+<article class="post">
+  <h2>Trying Flexbox next</h2>
+  <p>I want to arrange several posts in a row.</p>
+</article>
+```
+
+**CSS**
 
 ```css
 .post {
   background-color: #eff6ff;
   padding: 1rem;
   border: 1px solid #94a3b8;
-  margin-block-end: 1rem;
+  margin-bottom: 1rem;
 }
 ```
 
-If the text feels cramped against the border, I adjust padding. If the next post sits too close, I adjust the bottom margin. Toggling each declaration in DevTools shows which space it controls.
+| Layer | What I look for |
+| --- | --- |
+| Content | The area where the title and paragraph sit |
+| Padding | Colored space between the content and the border |
+| Border | The line around the post |
+| Margin | Space outside the border, where the page background shows |
 
-## [Width and height](https://master.dev/courses/web-development-v3/css-box-model/?t=570)
+If the text looks cramped, I increase the padding. If the two posts look crowded together, I increase the bottom margin. The difference is easiest to see where the post’s background meets the page background.
 
-A block with width: auto normally fills the available horizontal space. With height: auto, the box can grow as its contents grow. A percentage such as height: 50% works in normal flow when the containing block has a definite height. If that height depends on its contents, the percentage usually behaves as auto.
+## What width and height measure
 
-## [What box-sizing measures](https://master.dev/courses/web-development-v3/css-box-model/?t=646)
+The way I remember `box-sizing` is by asking where the measuring line starts and ends. With `content-box`, it goes from one edge of the **content** to the other. With `border-box`, it goes from one **outer border edge** to the other. Padding and borders are included in that second measurement. Margin stays outside both measurements.
 
-With content-box, width measures the content area. With border-box, width measures from one outer border edge to the other, including padding and borders. Margin stays outside both measurements. Brian sets border-box across the page so widths are easier to work with.
+Brian sets this rule at the start of his stylesheets so declared widths refer to the outside edge of each box.
 
 ```css
 * {
@@ -55,21 +83,51 @@ With content-box, width measures the content area. With border-box, width measur
 }
 ```
 
-## [Floats and the move to Flexbox](https://master.dev/courses/web-development-v3/css-box-model/?t=737)
+In normal flow, an ordinary block with automatic width usually fills the available space. Its automatic height grows with its contents. A value like `height: 50%` can work when the containing block has a definite height. If the parent’s height depends on its contents, a child’s percentage height in normal flow usually behaves like `auto`.
 
-Float moves an element to the left or right and lets text wrap around it. If several floats compete for space and the next one will not fit alongside the previous ones, it moves lower until there is room. Different heights can make the resulting alignment harder to predict.
+## Moving the boxes and centering their labels
 
-I can recognize floats in older layout code and still use one to wrap a paragraph around an image. For arranging my blog cards in a row, I can use Flexbox on their shared container.
+Brian uses two separate rules in the two-box demo. `float: left` shifts each box to the left so the pair can sit side by side when there is room. Each box also uses Flexbox to center its label. I can try the same two operations with Flexbox by putting the row rule on the wrapper and the centering rule on each box.
 
-**Practice**
+**HTML**
 
-Increase the padding of a blog post and observe the colored interior. Restore that value, then increase the bottom margin. Try inline, block and inline-block on the topic tag. Predict its position and width before checking in DevTools.
+```html
+<div class="box-row">
+  <div class="box">Box 1</div>
+  <div class="box">Box 2</div>
+</div>
+```
 
-## Review questions
+**CSS**
 
-- **Which property creates room between text and its border?** Padding. Margin creates space outside the border.
-- **Why does a span ignore my width?** Width does not apply to a regular inline span. Inline-block keeps it in the text flow and lets it take a width.
-- **What does border-box include?** Content, padding and border. Margin stays outside.
-- **Where do I control the row and the centered labels?** The shared container lays out the row. Each card’s own styles align its label.
+```css
+.box-row {
+  display: flex;
+  gap: 1rem;
+}
 
-[Layout CSS](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/css/layout-css) · [MDN Box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model) · [MDN height](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/height)
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 5rem;
+  padding: 0.75rem;
+  border: 1px solid #94a3b8;
+}
+```
+
+The wrapper arranges its two children in a row and leaves a gap. Each box centers its own label horizontally and vertically with the default flex direction. If I remove `display: flex` from the wrapper, the boxes stack again and their labels stay centered.
+
+I can still use a float when I want text to wrap around an image. With several floats of different sizes, the next float moves lower when it runs out of horizontal space. That explains why the older layout in the lesson can be tricky to adjust.
+
+**Practice.** In DevTools, toggle `padding` and `margin-bottom` on a post one at a time. Predict which colored area or gap will change. Then toggle `display: flex` on `.box-row` and on `.box` separately to see which rule affects the row and which affects its labels.
+
+## Lesson quiz review
+
+- **Which display value keeps a label in the line and accepts a width?** `inline-block`.
+- **Where do I add space between the text and the border?** Inside the box with `padding`.
+- **Which property gives a post space outside its border?** `margin`.
+- **What does `border-box` include in a set width?** The content, padding and border.
+- **Where do I put Flexbox to arrange two boxes in a row?** On their shared parent. A box can also use its own flex layout to center its contents.
+
+[Course notes — Layout CSS](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/css/layout-css) · [MDN — The box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model) · [MDN — Height](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/height)
