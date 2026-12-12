@@ -124,10 +124,12 @@ I can still use a float when I want text to wrap around an image. With several f
 
 ## Lesson quiz review
 
-- **Which display value keeps a label in the line and accepts a width?** `inline-block`.
-- **Where do I add space between the text and the border?** Inside the box with `padding`.
-- **Which property gives a post space outside its border?** `margin`.
-- **What does `border-box` include in a set width?** The content, padding and border.
-- **Where do I put Flexbox to arrange two boxes in a row?** On their shared parent. A box can also use its own flex layout to center its contents.
+- **What is the default display value of a div?** `display: block`. In normal flow it starts on a new line. I set `display: flex` on a container when I want it to lay out its children with Flexbox.
+- **How do inline and inline-block behave in a line of text?** Both can sit alongside text. A regular `inline` span takes its size from its contents. An `inline-block` can take a set `width` and `height`.
+- **Which property gives text room inside a box? What does margin do?** `padding` adds space between content and the border. The element’s background normally covers that area. `margin` creates space outside the border where the background does not extend.
+- **Which property controls what a declared width includes?** `box-sizing` sets the edges used for the measurement. `border-width` sets the thickness of the border itself.
+- **What does box-sizing: border-box include?** A declared `width` or `height` includes the content, padding and border. The measurement runs between the outer border edges. Margin sits outside.
+- **What does float do?** It shifts a box left or right so nearby text can wrap around it.
+- **How can I put boxes side by side?** I can use `display: flex` on their shared parent or define columns with Grid. Older layouts often used `float: left`. Each card can still have its own rules for centering its contents.
 
 [Course notes — Layout CSS](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/css/layout-css) · [MDN — The box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model) · [MDN — Height](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/height)
