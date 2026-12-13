@@ -1,0 +1,83 @@
+* {
+    box-sizing: border-box;
+}
+
+.header{
+    text-align: center;
+    font-family: "Snell Roundhand", "Brush Script MT", cursive;
+    font-size: 48px;
+    font-weight: normal;
+}
+
+.newspaper {
+    display: grid;
+    grid-template-columns: 3fr 4fr 3fr;
+
+    grid-template-areas:
+        "menu menu menu "
+        "html  luna   css"
+        "scandal coffee coffee";
+
+    gap: 1px;
+    border: 1px solid #222;
+    border-color: #222;
+    background-color: #222;
+
+}
+
+.newspaper > * {
+    padding: 16px;
+    background-color: white;
+}
+
+.newspaper > article > h2 {
+    font-family: "Times New Roman", serif;
+    text-align: center;
+    font-style: italic;
+    font-weight: normal;
+}
+
+.luna-news img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.menu {
+    grid-area: menu;
+    display: flex;
+    align-items: center;
+}
+
+.menu > a {
+    flex:1;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    color : #555;
+} 
+
+.html-news {
+    grid-area: html;
+}
+
+.luna-news {
+    grid-area: luna;
+}
+
+.css-news {
+    grid-area: css;
+}
+
+.scandal-news {
+    grid-area: scandal;
+}
+
+.coffee-news {
+    grid-area: coffee;
+}
+
+.sports {
+    text-decoration: underline;
+}
