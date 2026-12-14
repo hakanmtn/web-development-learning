@@ -52,11 +52,16 @@ My first version used a dark grid background and a 1px gap. In this version the 
 
 I can toggle `grid-template-columns: 3fr 4fr 3fr` in DevTools to compare the widths. Then I can turn off `display: flex` on `.nav-links`. The entire list should keep its grid area, and the links will stack as list items. Opening `index.html` from the actual project folder also checks both relative paths.
 
-## Quick review
+## Quiz review
 
 - **Why does the coffee story span two columns?** `story-5` appears in two adjacent cells and the article is assigned to that area.
 - **What is the difference between `.story` and `.story-5`?** `.story` styles all stories and `.story-5` gives one story its placement.
 - **What lays out the links inside the grid area?** Flexbox on `.nav-links` lays out its `li` children.
+- **How is the horizontal navigation list styled?** On `.nav-links`, `display: flex` places the `li` elements in a row, `justify-content: space-around` distributes the horizontal free space, and `align-items: center` centers them vertically. `margin: 0` removes the list’s default margin, and `padding: 30px` adds inner space.
+- **How do I remove list bullets?** Set `list-style: none` on `.nav-links`.
+- **What centers the headline text?** `text-align: center` horizontally centers the text inside `.article-title`.
+- **How do I remove a link’s underline?** `.section-link { text-decoration: none; }` removes the underline on the text. `border-bottom: none` removes the bottom border of a box. The lesson uses `text-decoration: underline` on hover to bring the text underline back.
+- **Which layout method lets a story span grid cells?** CSS Grid. Use `grid-template-areas` for the map above and `grid-area` on each item. The repeated names set the spans. To explicitly give all three columns equal width, use `grid-template-columns: repeat(3, minmax(0, 1fr))`.
 
 ## References
 
