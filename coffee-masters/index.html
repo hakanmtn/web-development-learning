@@ -4,13 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coffee Masters</title>
-    <link rel="stylesheet" href="style.css" >
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="coffee-web">
-    <div class="flex-container jc-c ai-center">
+    <header class="header jc-c ai-center">
         <img class="coffee-symbol" src="./pictures/coffee.png" alt="coffee symbol" />
-        <h5 class="title">Coffee Masters</h5>
-    </div>
+        <h1 class="title">Coffee Masters</h1>
+    </header>
+
+    <main class="main">
+        <section class="items">ITEMS
+
+            <ul class="items-element">
+                <li class="items-bought">
+                    <span class="unit">1x</span>
+                    <span class="item-name">Cappuccino</span>
+                    <span class="price">$3.35</span>
+
+                    <div class="include">
+                        <div>Lite foam</div>
+                    </div>
+                </li>
+
+
+                <li class="items-bought">
+                    <span class="unit">1x</span>
+                    <span class="item-name">Cappuccino</span>
+                    <span class="price">$3.85</span>
+
+                    <div class="include">
+                        <div>Lite Milk</div>
+                        <div>Double espresso</div>
+                    </div>
+                </li>
+                <li class="items-bought">
+                    <span class="unit">1x</span>
+                    <span class="item-name">Croissant</span>
+                    <span class="price">$2.45</span>
+
+                    <div class="include">
+                        <div>Butter</div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <section class="name">NAME
+
+            <div class="name-group">
+                <label for="customer" class="customer-label">Name for order</label>
+                <input id="customer" class="customer-input" placeholder="Ford Prefect" />
+            </div>
+        </section>
+        <section class="payment">PAYMENT
+            <div class="name-group">
+                <label for="card" class="customer-label">Card number</label>
+                <input id="card" class="customer-input" placeholder="1234 5678 9012 3456" />
+
+
+            </div>
+            <div class="name-group">
+                <label for="ccv-number" class="customer-label">CCV Number</label>
+                <input id="ccv-number" class="customer-input" placeholder="001" />
+            </div>
+
+        </section>
+
+        <section class="summary">
+            <nav class="sub-total">
+                Subtotal:
+            </nav>
+            <nav class="price">$9.65</nav>
+        </section>
+
+
+    </main>
 </body>
+
 </html>

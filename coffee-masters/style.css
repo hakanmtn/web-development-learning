@@ -1,12 +1,12 @@
-.flex-container {
+.header {
     display: flex;
-    gap : 80px;
+    gap: 8px;
     background-color: #43291b;
 }
 
 .title {
     font-family: 'Courier New', Courier, monospace;
-    font-size: 20;
+    font-size: 20px;
     color: white;
 
 }
@@ -19,8 +19,8 @@
 }
 
 .jc-c {
-    justify-content:center;
-   
+    justify-content: center;
+
 }
 
 .ai-center {
@@ -30,3 +30,94 @@
 .coffee-web {
     margin: 0;
 }
+
+.main {
+    background-color: gray;
+    display: grid;
+    grid-template-areas: "items name"
+        "items payment"
+        "summary summary";
+    gap: 16px;
+    padding: 16px;
+
+}
+
+.items {
+    background-color: bisque;
+    height: 200px;
+    padding: 10px;
+    grid-area: items;
+}
+
+.name {
+    background-color: bisque;
+    height: 100px;
+    grid-area: name;
+    padding: 10px;
+
+}
+
+.payment {
+    background-color: bisque;
+    height: 150px;
+    grid-area: payment;
+    padding: 10px;
+
+}
+
+.items-bought {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "unit item-name price"
+                        ". include .";
+}
+
+.unit {
+    grid-area: unit;
+}
+
+.item-name {
+    grid-area: item-name;
+}
+
+.price {
+    grid-area: price;
+}
+
+.include {
+    grid-area: include
+}
+
+ .name-group {
+    position: relative;
+    display: inline-block;
+  }
+
+    .customer-input {
+    border-color: crimson;
+    padding: 8px;
+    border-radius: 5px;
+  }
+
+  .customer-label {
+    background-color: bisque;
+
+    font-size: 11px;
+    position: absolute;
+    left: 25px;
+    top: -7px;
+    padding: 0 2px;
+  }
+
+  .payment {
+    display: flex;
+    flex-direction: column;
+
+  }
+
+  .summary{
+    grid-area:summary;
+    display: flex;
+  }
+
+
