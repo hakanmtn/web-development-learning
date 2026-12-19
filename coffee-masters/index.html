@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coffee Masters</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,7 +15,8 @@
     </header>
 
     <main class="main">
-        <section class="items">ITEMS
+        <section class="items card">
+            <h2>ITEMS</h2>
 
             <ul class="items-element">
                 <li class="items-bought">
@@ -49,14 +51,15 @@
                 </li>
             </ul>
         </section>
-        <section class="name">NAME
-
+        <section class="name card">
+            <h2>NAME</h2>
             <div class="name-group">
                 <label for="customer" class="customer-label">Name for order</label>
                 <input id="customer" class="customer-input" placeholder="Ford Prefect" />
             </div>
         </section>
-        <section class="payment">PAYMENT
+        <section class="payment card">
+            <h2>PAYMENT</h2>
             <div class="name-group">
                 <label for="card" class="customer-label">Card number</label>
                 <input id="card" class="customer-input" placeholder="1234 5678 9012 3456" />
@@ -71,11 +74,29 @@
         </section>
 
         <section class="summary">
-            <nav class="sub-total">
-                Subtotal:
-            </nav>
-            <nav class="price">$9.65</nav>
+            <div class="summary-row">
+                <span class="sub-total">
+                    Subtotal:
+                </span>
+                <span class="price">$9.65</span>
+            </div>
+            <div class="summary-row">
+                <span class="tax">
+                    Tax:
+                </span>
+                <span class="price">$0.82</span>
+            </div>
+            <div class="summary-row">
+                <span class="total">
+                    Total:
+                </span>
+                <span class="price">$10.47</span>
+            </div>
+            <button>
+                Place order
+            </button>
         </section>
+
 
 
     </main>

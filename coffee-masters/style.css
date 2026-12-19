@@ -5,9 +5,9 @@
 }
 
 .title {
-    font-family: 'Courier New', Courier, monospace;
+    font-family: "Open Sans", sans-serif;
     font-size: 20px;
-    color: white;
+    color: #ede1d5;
 
 }
 
@@ -29,10 +29,11 @@
 
 .coffee-web {
     margin: 0;
+    font-family: "Open Sans", sans-serif;
 }
 
 .main {
-    background-color: gray;
+    background-color: #efefef;
     display: grid;
     grid-template-areas: "items name"
         "items payment"
@@ -43,33 +44,39 @@
 }
 
 .items {
-    background-color: bisque;
-    height: 200px;
-    padding: 10px;
     grid-area: items;
+    align-self: start;
 }
 
 .name {
-    background-color: bisque;
-    height: 100px;
     grid-area: name;
-    padding: 10px;
 
 }
 
 .payment {
-    background-color: bisque;
-    height: 150px;
     grid-area: payment;
-    padding: 10px;
 
+}
+
+.card {
+    background-color: #ede1d5;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
 }
 
 .items-bought {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "unit item-name price"
-                        ". include .";
+        ". include .";
+    column-gap: 12px;
+    border-bottom: 1px solid #d6c3af;
+    padding: 8px 0;
+}
+
+.items-bought:last-child {
+    border-bottom: none;
 }
 
 .unit {
@@ -88,36 +95,68 @@
     grid-area: include
 }
 
- .name-group {
+.name-group {
     position: relative;
     display: inline-block;
-  }
+    border-color: #402416;
+}
 
-    .customer-input {
-    border-color: crimson;
+.customer-input {
+    border-color: #402416;
+    background-color: #ede1d5;
     padding: 8px;
     border-radius: 5px;
-  }
+}
 
-  .customer-label {
-    background-color: bisque;
+.customer-label {
+    background-color: #ede1d5;
 
     font-size: 11px;
     position: absolute;
     left: 25px;
     top: -7px;
     padding: 0 2px;
-  }
+}
 
-  .payment {
+.name .name-group {
+    display: block;
+}
+
+#customer,
+#card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.payment {
     display: flex;
     flex-direction: column;
+    gap: 20px;
 
-  }
+}
 
-  .summary{
-    grid-area:summary;
+.summary {
+    grid-area: summary;
+    margin-top: 40px;
+    
+}
+
+.summary-row {
     display: flex;
-  }
+    gap: 10px;
+    justify-content: space-between;
+    max-width: 250px;
+    margin: 0 auto;
+}
 
+button {
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #deb994;
 
+}
+
+html {
+    background-color: #efefef;
+}
