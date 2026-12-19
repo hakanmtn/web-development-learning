@@ -38,8 +38,8 @@
     grid-template-areas: "items name"
         "items payment"
         "summary summary";
-    gap: 16px;
-    padding: 16px;
+    gap: 30px;
+    padding: 40px 24px;
 
 }
 
@@ -63,6 +63,12 @@
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+}
+
+.card h2 {
+    font-size: 16px;
+    font-weight: normal;
+    color: #885a2d;
 }
 
 .items-bought {
@@ -92,7 +98,13 @@
 }
 
 .include {
-    grid-area: include
+    grid-area: include;
+    color: #885a2d;
+}
+
+.item-name,
+.items-bought .price {
+    font-weight: bold;
 }
 
 .name-group {
@@ -102,15 +114,15 @@
 }
 
 .customer-input {
-    border-color: #402416;
+    border:1px solid #9b795a;
     background-color: #ede1d5;
     padding: 8px;
-    border-radius: 5px;
+    border-radius: 25px;
 }
 
 .customer-label {
     background-color: #ede1d5;
-
+color: #885a2d;
     font-size: 11px;
     position: absolute;
     left: 25px;
@@ -150,10 +162,14 @@
 }
 
 button {
-    width: 100%;
-    border-radius: 10px;
+    width: 94%;
+    border-radius: 25px;
     padding: 10px;
     background-color: #deb994;
+    border: none;
+    margin: 30px auto 0;
+    display: block;
+
 
 }
 
