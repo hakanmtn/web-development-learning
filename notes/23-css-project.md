@@ -53,10 +53,16 @@ This snippet demonstrates the label only. I set `--card-background` to the same 
 
 Build the plain HTML, arrange the cards, then style one input before reusing the pattern. Compare the result with the reference at a wide width. At a narrow width, check for overflow and try stacking the sections if needed. Click each label to confirm focus and press Tab to check the reading order of the controls.
 
-## Quick review
+## Quiz review
 
-- **Where would I use Grid and Flexbox?** Grid for the main sections, Flexbox for a smaller row inside one of them.
-- **How is an overlaid label connected to its field?** Match the label’s `for` to the input’s `id`. The positioning rules only decide how it looks.
+- **How do I round corners in CSS?** Use `border-radius`. In Coffee Masters, I used `10px` on cards and `25px` on inputs. The amount of rounding also depends on the size of the element.
+- **Which CSS property allows precise positioning?** Use `position` to choose a positioning method, then set offsets such as `top` and `left` from the relevant reference box.
+- **How do I load a custom web font?** Add the Google Fonts stylesheet link in `<head>`, before the project stylesheet. Then set `font-family: "Open Sans", sans-serif` in CSS. The generic `sans-serif` family provides a fallback.
+- **Where would I use Grid and Flexbox?** I used Grid on `.main` to arrange the cards and span the summary across both columns. I used Flexbox to place the logo next to the heading.
+- **How do I make a label overlap the input border?** Set `position: relative` on `.name-group` and `position: absolute` on the label. In the project, `top: -7px` and `left: 25px` place it over the line. The matching card background `#ede1d5` and `padding: 0 2px` cover the line beneath the text.
+- **Which HTML element labels a form field?** Use `<label>`. In Coffee Masters, `for="customer"` matches `id="customer"`, so clicking the label focuses the field. `class="customer-label"` gives me a CSS styling hook.
+- **How do I make an absolutely positioned element use its parent as the reference?** The quiz answer is to set `position: relative` on the parent. In Coffee Masters, this makes `.name-group` the reference for its absolutely positioned label.
+- **What does `left: 25px` do with `position: absolute`?** It places the label `25px` to the right of the containing block’s left edge. In Coffee Masters, that reference is `.name-group`.
 
 ## Sources
 
