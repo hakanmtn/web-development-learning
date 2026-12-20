@@ -2,7 +2,7 @@
 
 Course time 04:40:10–04:45:03 · [Watch lesson](https://master.dev/courses/web-development-v3/javascript-intro/)
 
-The JavaScript section starts with the basics for learners who are new to programming. Brian opens with how code communicates a solution. The written lesson illustrates the idea with a yearly rent calculation.
+The JavaScript section starts with the basics for learners who are new to programming. Brian opens with how code communicates a solution.
 
 ## Writing for the next reader
 
@@ -16,22 +16,6 @@ Code golf is a game in which the goal is to solve a problem using as few charact
 
 I want names that tell me what each value represents, code that makes each step visible, and comments that explain decisions when the reason needs context. If performance becomes a problem, I can measure where the time is going.
 
-## Written lesson example
-
-`const monthlyRent = 500` gives the monthly rent a name. Both `monthlyRent` and `yearlyRent` use camelCase, with a lowercase first word and capital initials for the following words. The statements run in order in this example. The `*` operator multiplies and `console.log()` writes the result to the DevTools Console.
-
-```js
-const monthlyRent = 500;
-const yearlyRent = monthlyRent * 12;
-console.log(yearlyRent);
-```
-
-Save the JavaScript as `experiments.js`. Add the following line before `</body>` in an `index.html` file in the same folder. Open `index.html` in the browser and look for `6000` in the Console.
-
-```html
-<script src="./experiments.js"></script>
-```
-
 ## Quiz review
 
 - **What is the purpose of writing code in this lesson?** Express a solution as instructions the computer can run and people can understand later.
@@ -44,4 +28,3 @@ Save the JavaScript as `experiments.js`. Add the following line before `</body>`
 ## Sources
 
 - [Course video](https://master.dev/courses/web-development-v3/javascript-intro/)
-- [Brian Holt’s written lesson and rent example](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/javascript/intro)
