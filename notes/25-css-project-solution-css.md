@@ -20,7 +20,7 @@ Each `.item` uses `1fr 8fr 1fr`. The title and options stack in the middle. Quan
 
 `position: relative` on `.input-group` makes it the positioning reference for the absolute label. The `left: 25px`, `top: -7px` and `padding: 0 2px` values match my version. The label background covers the border under the text. The input background uses `rgba(0, 0, 0, 0)` so the card color shows through.
 
-The rule `.short-input { width: 200px; }` does not match the `short-inpurt` class in the lesson 24 snippet. The CCV input gets `width: 100%` from `.user-input`. Using `class="user-input short-input"` lets the later `.short-input` declaration set the width to `200px`.
+The CCV field now uses `class="user-input short-input"` and matches the `.short-input` selector. The two class selectors have equal specificity. `.short-input` comes later, so its `width: 200px` overrides the `width: 100%` from `.user-input`.
 
 ## Totals and checkout button
 
