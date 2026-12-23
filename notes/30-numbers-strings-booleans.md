@@ -36,6 +36,14 @@ A boolean is either `true` or `false`. In `let isSkyGreen = false;`, the unquote
 
 Both `25` and `10.5` have the JavaScript `number` type. Decimal literals use a dot. Some decimal values are represented approximately in binary, so a calculation can differ slightly from the expected decimal result. For example, `0.1 + 0.2` shows `0.30000000000000004` in the console.
 
+## Quiz review
+
+- **Which three delimiters can I use to write strings in JavaScript?** Double quotes, single quotes, or backticks.
+- **What is string concatenation?** Joining strings with `+`. In `"Hello " + firstName`, the space comes from the first string.
+- **What is a template literal?** A backtick-delimited string expression. It can insert values through placeholders such as `${firstName}`.
+- **How does JavaScript represent integers and decimals in the lesson?** The examples `25` and `10.5` both use the `number` type.
+- **Which values can a boolean have?** `true` or `false`. The quoted value `"false"` is a string.
+
 ## Sources
 
 - [Course video](https://master.dev/courses/web-development-v3/numbers-strings-booleans/)
