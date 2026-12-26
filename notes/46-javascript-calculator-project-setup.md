@@ -44,6 +44,15 @@ console.log(typeof value, value + value); // "number", 10
 | Clear | `8 + C 3 + 2 =` | `0` after `C`, then `5` at the end |
 | Backspace | `2 5 ← ←` | `2`, then `0` |
 
+## Quiz review
+
+- **How can I break down a project like a calculator?** Separate digit entry, display updates, and arithmetic into focused tasks. For example, `calculate()` handles arithmetic and returns a result.
+- **How can I convert numeric text to a number in JavaScript?** `Number("5")`, `+"5"`, and `Number.parseInt("5", 10)` all produce the number `5`. `Number("5.8")` gives `5.8`. `Number.parseInt("5.8", 10)` reads the leading integer, `5`.
+- **How do `==` and `===` compare a numeric string with a number?** `==` can coerce types, so `"4" == 4` is `true`. `===` returns `false` when the types differ, as in `"4" === 4`.
+- **What type of value do I get when reading text from an HTML element?** `textContent` and `innerText` return text as a string. For example, `display.textContent` reads the displayed 25 as `"25"`.
+- **What accessibility features do native HTML buttons offer?** An enabled `<button>` can receive focus with Tab. Browsers typically show a visible focus indicator. Enter or Space activates the focused button.
+- **What is the result of `"5" + "5"`?** `"55"`. `+` concatenates the two strings. `Number("5") + Number("5")` evaluates to the number `10`.
+
 ## Sources
 
 - [Course video](https://master.dev/courses/web-development-v3/javascript-calculator-project-setup/)
