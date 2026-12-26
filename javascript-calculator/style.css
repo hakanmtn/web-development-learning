@@ -1,0 +1,55 @@
+* {
+    box-sizing: border-box;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:2px;
+    background-color: black;
+}
+
+.clear {
+    grid-column: span 2;
+}
+
+.zero {
+    grid-column: span 3;
+}
+
+.calculator {
+    max-width: 400px;
+    margin: 32px auto;
+}
+
+.display {
+    display: block;
+    text-align: right;
+    background-color: black;
+    color: white;
+    padding: 5px;
+    font-family: monospace;
+    font-size: 30px;
+}
+
+.keypad button {
+    min-height: 72px;
+    border: 0;
+    font-size: 1.5rem;
+    cursor:pointer;
+    background-color:lightgrey;
+    color : black;
+}
+
+.keypad .operator {
+    background-color: orange;
+    color: white;
+}
+
+.keypad button:hover {
+    background-color: #e5e5e5;
+}
+
+.keypad .operator:hover {
+    background-color: #ffb733;
+}
