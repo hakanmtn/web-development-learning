@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+}
+
+.boxes {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+    max-width: 360px;
+    margin-inline:auto;
+}
+
+.box {
+    border: 5px gray solid;
+    aspect-ratio: 1;
+}
+
+.game-header {
+    text-align: center;
+    border-bottom: black 5px solid;
+    max-width: 360px;
+    margin-top: 50px;
+    margin-bottom : 70px;
+    margin-inline: auto;
+    padding-bottom: 10px;
+    
+}
