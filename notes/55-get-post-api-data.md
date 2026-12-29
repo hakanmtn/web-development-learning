@@ -72,4 +72,3 @@ When a request fails, check the URL, HTTP method, and `word` field in the JSON b
 - [Course video](https://master.dev/courses/web-development-v3/get-post-api-data/)
 - [Word game project notes](https://btholt.github.io/complete-intro-to-web-dev-v3/lessons/talking-to-servers/project)
 - [MDN Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
-- [RFC 9110 §15.5.6](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.6)
