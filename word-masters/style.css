@@ -42,3 +42,6 @@
     background-color: yellow;
 }
 
+.box.invalid {
+    border-color: red;
+}
