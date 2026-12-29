@@ -2,34 +2,32 @@
 
 Course time 10:00:29–10:03:14 · [Watch lesson](https://master.dev/courses/web-development-v3/word-game-project-overview/)
 
-In the final project, Word Masters, the player has up to six valid guesses to find the daily five-letter word. Try your own approach first, then compare it with the course solution.
+I built Word Masters for the course project. The player has six valid guesses to find the daily five-letter word. [My Word Masters project](https://github.com/hakanmtn/web-development-learning/tree/main/word-masters)
 
-## What HTML, CSS, and JavaScript do
+## How I built the game
 
-HTML provides the heading, status message, and guess tiles. CSS arranges the tiles and styles their feedback colors. JavaScript handles keyboard input, game rules, and API requests.
+I used HTML for the board and status message, CSS for the grid and feedback colors, and JavaScript for keyboard input, game rules, and API requests. Brian Holt’s example uses roughly 50 lines of HTML, 75 of CSS, and 125 of JavaScript. Those numbers helped me understand the scope of the assignment. I used my own layout for the board.
 
-Brian Holt’s example uses roughly 50 lines of HTML, 75 of CSS, and 125 of JavaScript. Those counts give a sense of the project’s scope. You can apply the same rules with a different design.
-
-## Build the game in stages
-
-| Stage | What to build |
+| Part | How my version works |
 | --- | --- |
-| Board and input | Create six rows of five tiles. Handle typing, deleting with `Backspace`, and submitting five letters with `Enter`. |
-| Daily word | Call `GET /word-of-the-day` at startup. Wait for the secret word before comparing guesses. |
-| Game rules | Add win and loss states. Mark green matches first, then use the remaining letter counts for yellow. Unmatched tiles stay gray. |
-| Dictionary check | Add `POST /validate-word` once the core game works. If `validWord` is `false`, show a message and leave the current row editable. |
+| Board and input | I set up six rows of five tiles. Letter keys fill the current row, `Backspace` removes the last letter, and `Enter` submits a full row. |
+| Daily word | I call `GET /word-of-the-day` at startup and wait for the secret word before accepting guesses. |
+| Game rules | I mark exact matches green first. For each yellow match, I remove one copy of that letter from the remaining letters. Unmatched tiles turn gray. The game ends after a correct guess or six valid attempts. |
+| Dictionary check | I send the completed guess to `POST /validate-word`. If `validWord` is `false`, I highlight the row and keep it open for editing without using up an attempt. |
 
-## What should happen while a request is pending?
+## What I learned about the API calls
 
-In the first prototype, use five-letter entries without a dictionary check to test colors and row progression. Once validation is in place, show a pending state. If the request fails, preserve the guess so the player can retry on the same row.
+I need the daily word as soon as the game opens so there’s something to compare guesses with. The lesson suggests adding the dictionary check after the basic game loop works. That lets me test row progression and colors with any five-letter entry while I’m building the core logic.
+
+In my finished version, I show “Checking word...” and pause keyboard input while validation is pending. If the request fails, I keep the guess on the board so I can press `Enter` again to retry.
 
 ## Quiz review
 
-- **Which API request comes first?** `GET /word-of-the-day`, which retrieves the secret word.
-- **When should you add dictionary validation?** Once the core game works, add `POST /validate-word`.
-- **Why does AJAX add complexity?** You have to handle response timing, pending states, and network errors.
-- **What are the three core technologies?** HTML for structure, CSS for presentation, and JavaScript for interaction.
-- **How can you spot unnecessary complexity?** If a simple feature takes a lot of code, check for repetition and unclear responsibilities.
+- **Which API request comes first?** I use `GET /word-of-the-day` to retrieve the secret word.
+- **When does the lesson suggest adding dictionary validation?** After the core game loop works, with `POST /validate-word`.
+- **Why does AJAX add complexity?** I have to account for response timing, what the player sees while waiting, and what happens if a request fails.
+- **What did I use for the three parts of the game?** HTML for structure, CSS for presentation, and JavaScript for behavior.
+- **How can I spot unnecessary complexity?** If a simple feature takes a lot of code, I look for repeated logic or code that handles several jobs at once.
 
 ## Sources
 
